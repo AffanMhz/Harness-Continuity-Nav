@@ -332,7 +332,3 @@ sudo usermod -a -G gpio debian
 - Or from SSH: `pkill -f run_hardware.py`
 
 ---
-
-## License
-
-MIT
