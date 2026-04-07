@@ -1,0 +1,87 @@
+# Raspberry Pi GPIO Pin Configuration
+# All pin numbers use BCM (Broadcom) GPIO numbering
+# For reference, see: https://pinout.xyz/
+
+# ============================================================
+# GPIO Pin Assignments
+# ============================================================
+
+# Limit Switch Input (wire lock detection)
+# Wire is inserted and locked in slot
+limit_switch:
+  pin: 17                # BCM 17, Pin 11 on Raspberry Pi 40-pin header
+  active_low: true       # Switch pulls pin LOW when pressed
+  debounce_ms: 50        # 50ms debounce time
+
+# Metal Plate Input (verify connectivity detection)
+# Wire touches metal plate to verify circuit complete
+metal_plate_switch:
+  pin: 27                # BCM 27, Pin 13
+  active_low: true       # Switch pulls pin LOW when pressed
+  debounce_ms: 50
+
+# Buzzer Output (PWM)
+# Piezo speaker for audio feedback
+buzzer:
+  pin: 27                # BCM 27, Pin 13 (supports PWM)
+  frequency: 1000        # Base carrier frequency in Hz
+  lock_tone:
+    frequency: 1500      # Hz
+    duration: 100        # ms
+  verify_tone:
+    frequency: 2500      # Hz
+    duration: 200        # ms
+  error_tone:
+    frequency: 500       # Hz
+    duration: 500        # ms
+
+# ============================================================
+# SPI Configuration (MAX7219 LED Matrix)
+# ============================================================
+# Not configured here - handled automatically by luma.led-matrix
+# Pin assignments:
+#   MOSI: GPIO 10 (Pin 19) - Data
+#   SCLK: GPIO 11 (Pin 23) - Clock
+#   CE0:  GPIO 8  (Pin 24) - Chip Enable
+# Default values:
+#   Bus: 0      (main SPI bus)
+#   Device: 0   (first device)
+#   Speed: 8MHz (luma default)
+
+spi:
+  bus: 0
+  device: 0
+  speed: 8000000         # 8 MHz (increase if flicker, decrease if corruption)
+
+# ============================================================
+# Hardware Notes
+# ============================================================
+# 
+# Wiring connections on Raspberry Pi 40-pin header:
+#
+# Limit Switch:
+#   Pin 11 (GPIO 17) → Switch input (with pull-up resistor)
+#   Pin 6  (GND)     → Switch common
+#   Resistor: 10kΩ pull-up (optional, GPIO17 has internal pull-up)
+#
+# Metal Plate Switch:
+#   Pin13 (GPIO 27) → Switch input (with pull-up resistor)
+#   Pin 9 (GND)     → Switch common
+#
+# Buzzer (PWM):
+#   Pin 13 (GPIO 27) → Buzzer+ through 1kΩ resistor
+#   Pin 9  (GND)     → Buzzer-
+#   Use 5V piezo speaker for best volume
+#
+# SPI LED Matrix (MAX7219):
+#   Pin 19 (GPIO 10, MOSI) → DATA
+#   Pin 23 (GPIO 11, SCLK) → CLK
+#   Pin 24 (GPIO 8, CE0)   → CS
+#   Pin 2  (5V)            → VCC (with 5V PSU for high current)
+#   Pin 6  (GND)           → GND
+#   Decoupling: 100µF capacitor on VCC/GND close to LED module
+#
+# SPI must be enabled in raspi-config:
+#   sudo raspi-config
+#   → Interface Options → SPI → Enable
+#   → Reboot

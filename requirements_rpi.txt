@@ -1,0 +1,56 @@
+# Harness Navigation System - Raspberry Pi Requirements
+# For Raspberry Pi 4 or newer running Raspberry Pi OS (Debian-based)
+
+# ============================================================
+# Core Framework
+# ============================================================
+PyQt5>=5.15.0              # GUI framework
+PyYAML>=6.0                # YAML configuration parsing
+
+# ============================================================
+# Raspberry Pi GPIO Control
+# ============================================================
+RPi.GPIO>=0.7.0            # GPIO control library (recommended for Raspberry Pi)
+                           # Alternative: gpiozero>=1.6.2 (more modern)
+
+# ============================================================
+# SPI LED Matrix Display
+# ============================================================
+luma.led-matrix>=1.7.1     # MAX7219 LED matrix driver
+luma.core>=2.4.2           # Rendering engine
+spidev>=3.6                # SPI interface
+Pillow>=9.0.0              # Image processing
+
+# ============================================================
+# Development & Testing (Optional)
+# ============================================================
+pytest>=7.0.0              # Testing framework
+pytest-qt>=4.0.0           # Qt testing plugin
+pytest-cov>=4.0.0          # Coverage reporting
+mypy>=1.0.0                # Static type checking
+types-PyYAML>=6.0.0        # Type hints for PyYAML
+black>=23.0.0              # Code formatter
+isort>=5.12.0              # Import sorter
+flake8>=6.0.0              # Linter
+
+# ============================================================
+# Optional: Enhanced GPIO (alternative to RPi.GPIO)
+# ============================================================
+# Uncomment if using gpiozero instead of RPi.GPIO:
+# gpiozero>=1.6.2           # Pythonic GPIO library
+# lgpio>=0.2.0              # Modern GPIO daemon (preferred for newer Raspberry Pi OS)
+
+# ============================================================
+# Optional: Real-time PWM (if higher precision needed)
+# ============================================================
+# pigpio>=1.78              # Advanced GPIO with hardware PWM
+# smbus2>=0.4.3             # I2C support (if adding I2C sensors)
+
+# ============================================================
+# Notes:
+# ============================================================
+# 1. RPi.GPIO is traditional and works reliably
+# 2. gpiozero is more Pythonic and recommended for new projects
+# 3. pigpio provides better timing for PWM if needed
+# 4. All packages work on Raspberry Pi OS (Bullseye/Bookworm)
+# 5. Install with: pip3 install -r requirements.txt

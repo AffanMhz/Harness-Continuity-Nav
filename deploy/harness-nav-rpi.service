@@ -1,0 +1,42 @@
+[Unit]
+Description=Harness Navigation System - Raspberry Pi
+Documentation=file:///home/pi/HarnessNav/README.md
+After=graphical-session.target network.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/pi/.Xauthority
+WorkingDirectory=/home/pi/HarnessNav
+
+# Run the Raspberry Pi hardware entry point
+ExecStart=/usr/bin/python3 /home/pi/HarnessNav/harness_nav/scripts/run_hardware_rpi.py
+
+# Restart policy
+Restart=on-failure
+RestartSec=5
+StartLimitInterval=60
+StartLimitBurst=3
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=harness-nav
+
+# GPIO access requires gpio group
+SupplementaryGroups=gpio spi
+
+# Resource limits (prevent runaway processes)
+CPUAccounting=yes
+MemoryAccounting=yes
+MemoryMax=512M
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=graphical-session.target
